@@ -17,6 +17,7 @@ import { FacetedFilter } from "../components/FacetedFilter";
 import { Button } from "@/components/ui/button";
 import { PopoverContent } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MetadataBadge, RecordStatusBadge, formControlClasses } from "@/design-system";
 
 import { MCP_REGISTRY, type McpRegistryEntry } from "../data/mcp-registry";
 
@@ -69,8 +70,7 @@ const STATUS_OPTIONS: { value: StatusValue; label: string }[] = [
   { value: "archived", label: "Archived" },
 ];
 
-const inputCls =
-  "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
+const inputCls = formControlClasses;
 
 // =================================================================
 // Page
@@ -187,15 +187,7 @@ export function VaultDetail() {
           title={vault.name}
           subtitle={
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-subtle">
-              <span
-                className={`inline-flex items-center text-[11px] px-2 py-0.5 rounded-full ${
-                  archived
-                    ? "bg-bg-surface text-fg-subtle"
-                    : "bg-success-subtle text-success"
-                }`}
-              >
-                {archived ? "archived" : "active"}
-              </span>
+              <RecordStatusBadge archived={archived} />
               <span className="font-mono">{vault.id}</span>
               <span>Created {new Date(vault.created_at).toLocaleString()}</span>
               <span>Updated {new Date(updatedAt).toLocaleString()}</span>
@@ -288,12 +280,12 @@ export function VaultDetail() {
                         : c.auth.type === "cap_cli"
                           ? "CLI"
                           : "Bearer";
-                    const typeCls =
+                    const typeTone =
                       c.auth.type === "mcp_oauth"
-                        ? "bg-info-subtle text-info"
+                        ? "info"
                         : c.auth.type === "cap_cli"
-                          ? "bg-brand-subtle text-brand"
-                          : "bg-success-subtle text-success";
+                          ? "brand"
+                          : "success";
                     return (
                       <tr key={c.id} className="border-t border-border">
                         <td className="px-4 py-3 font-medium text-fg">
@@ -303,25 +295,13 @@ export function VaultDetail() {
                           {c.id}
                         </td>
                         <td className="px-4 py-3">
-                          <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full ${typeCls}`}
-                          >
-                            {typeLabel}
-                          </span>
+                          <MetadataBadge tone={typeTone}>{typeLabel}</MetadataBadge>
                         </td>
                         <td className="px-4 py-3 font-mono text-xs text-fg-muted truncate max-w-[260px]">
                           {c.auth.mcp_server_url || c.auth.cli_id || "—"}
                         </td>
                         <td className="px-4 py-3">
-                          <span
-                            className={`inline-flex items-center text-[11px] px-2 py-0.5 rounded-full ${
-                              c.archived_at
-                                ? "bg-bg-surface text-fg-subtle"
-                                : "bg-success-subtle text-success"
-                            }`}
-                          >
-                            {c.archived_at ? "archived" : "active"}
-                          </span>
+                          <RecordStatusBadge archived={!!c.archived_at} />
                         </td>
                         <td className="px-4 py-3 text-fg-muted">
                           {new Date(c.updated_at ?? c.created_at).toLocaleString()}

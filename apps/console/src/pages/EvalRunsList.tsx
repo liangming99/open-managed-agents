@@ -4,11 +4,16 @@ import { TrashIcon, XCircleIcon } from "lucide-react";
 
 import { useApi } from "../lib/api";
 import { useApiQuery } from "../lib/useApiQuery";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
-import { PopoverContent } from "@/components/ui/popover";
+import {
+  DataTable,
+  FacetedFilter,
+  FilterChip,
+  PopoverContent,
+  RowActionsMenu,
+  StatusBadge,
+  type ColumnDef,
+  type DesignStatusTone,
+} from "@/design-system";
 
 interface EvalRunSummary {
   id: string;
@@ -39,12 +44,12 @@ const STATUS_OPTIONS: { value: StatusValue; label: string }[] = [
   { value: "failed", label: "Failed" },
 ];
 
-function statusCls(s: string): string {
+function evalStatusTone(s: string): DesignStatusTone {
   switch (s) {
-    case "completed": return "bg-success-subtle text-success";
-    case "failed":    return "bg-danger-subtle text-danger";
-    case "running":   return "bg-info-subtle text-info";
-    default:          return "bg-bg-surface text-fg-muted";
+    case "completed": return "success";
+    case "failed":    return "danger";
+    case "running":   return "info";
+    default:          return "neutral";
   }
 }
 
@@ -137,11 +142,9 @@ export function EvalRunsList() {
         accessorKey: "status",
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${statusCls(row.original.status)}`}
-          >
+          <StatusBadge tone={evalStatusTone(row.original.status)}>
             {row.original.status}
-          </span>
+          </StatusBadge>
         ),
         enableHiding: false,
       },

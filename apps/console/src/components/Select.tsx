@@ -32,6 +32,9 @@ interface SelectProps {
   value: string;
   onValueChange: (value: string) => void;
   placeholder?: string;
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean;
   /** When true, renders disabled. */
   disabled?: boolean;
   /** Optional name; emitted as the underlying form input. */
@@ -46,6 +49,9 @@ export function Select({
   value,
   onValueChange,
   placeholder,
+  id,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   disabled,
   name,
   className,
@@ -59,7 +65,10 @@ export function Select({
       name={name}
     >
       <SelectTrigger
+        id={id}
         aria-label={placeholder}
+        aria-describedby={ariaDescribedBy}
+        aria-invalid={ariaInvalid}
         // Override shadcn's default w-fit so the trigger fills the form
         // column it lives in (matches the previous TextInput look).
         className={className ?? "w-full"}

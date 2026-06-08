@@ -10,6 +10,7 @@ import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
 import { TextInput, SecretInput } from "../components/Input";
 import { toast } from "sonner";
 import type { ModelCard } from "@open-managed-agents/api-types";
+import { formControlClasses } from "@/design-system";
 
 // Provider enum — mirrors the whitelist on the server
 // (apps/main/src/routes/model-cards.ts GET handler). Anything outside
@@ -180,7 +181,7 @@ export function ModelCardsList() {
     setShowCreate(false); setEditingId(null); setForm({ ...INITIAL_FORM }); setError("");
   };
 
-  const inputCls = "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
+  const inputCls = formControlClasses;
 
   const providerLabel = (p: string) => PROVIDERS.find((x) => x.value === p)?.label || p;
 

@@ -4,12 +4,17 @@ import { ArchiveIcon, TrashIcon } from "lucide-react";
 
 import { useApi } from "../lib/api";
 import { useInfiniteApiQuery } from "../lib/useApiQuery";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
+import {
+  Button,
+  CreatedFilterChip,
+  DataTable,
+  FacetedFilter,
+  FilterChip,
+  PopoverContent,
+  RecordStatusBadge,
+  RowActionsMenu,
+  type ColumnDef,
+} from "@/design-system";
 import type { ModelCard } from "@open-managed-agents/api-types";
 import type { AgentRecord as Agent } from "../types/agent";
 import { AgentFormDialog } from "./agents/AgentFormDialog";
@@ -163,15 +168,7 @@ export function AgentsList() {
         accessorFn: (a) => (a.archived_at ? "archived" : "active"),
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center text-xs px-2 py-0.5 rounded-full ${
-              row.original.archived_at
-                ? "bg-bg-surface text-fg-subtle"
-                : "bg-success-subtle text-success"
-            }`}
-          >
-            {row.original.archived_at ? "archived" : "active"}
-          </span>
+          <RecordStatusBadge archived={!!row.original.archived_at} />
         ),
       },
       {

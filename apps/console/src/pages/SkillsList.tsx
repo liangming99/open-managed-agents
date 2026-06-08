@@ -9,6 +9,7 @@ import { DataTable, type ColumnDef } from "../components/DataTable";
 import { FacetedFilter } from "../components/FacetedFilter";
 import { FilterChip } from "../components/FilterChip";
 import { RowActionsMenu } from "../components/RowActionsMenu";
+import { MetadataBadge, formControlClasses } from "@/design-system";
 
 /* ---------- types ---------- */
 
@@ -281,8 +282,7 @@ export function SkillsList() {
 
   /* ---- helpers ---- */
 
-  const inputCls =
-    "w-full border border-border rounded-lg px-3 py-2 min-h-11 sm:min-h-0 text-sm outline-none focus:border-border-strong transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] bg-bg text-fg";
+  const inputCls = formControlClasses;
 
   // TanStack column defs. Single table for both Anthropic built-in + custom
   // skills; the Source column lets the user tell them apart at a glance.
@@ -320,13 +320,9 @@ export function SkillsList() {
         header: "Source",
         cell: ({ row }) =>
           row.original.source === "anthropic" ? (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-warning-subtle text-warning">
-              built-in
-            </span>
+            <MetadataBadge tone="warning">built-in</MetadataBadge>
           ) : (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-bg-surface text-fg-muted">
-              custom
-            </span>
+            <MetadataBadge tone="neutral">custom</MetadataBadge>
           ),
       },
       {
@@ -707,9 +703,9 @@ export function SkillsList() {
                           <td className="px-4 py-2 font-mono text-xs">
                             v{v.version}
                             {v.version === detail.latest_version && (
-                              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-success-subtle text-success">
+                              <MetadataBadge tone="success" className="ml-2">
                                 latest
-                              </span>
+                              </MetadataBadge>
                             )}
                           </td>
                           <td className="px-4 py-2 text-fg-muted text-xs">

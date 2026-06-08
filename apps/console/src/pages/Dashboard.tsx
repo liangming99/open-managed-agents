@@ -1,11 +1,18 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { ArrowRightIcon } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useApiQuery } from "../lib/useApiQuery";
 import { toast } from "sonner";
-import { StatusPill } from "../components/Badge";
-import { EmptyState } from "../components/EmptyState";
-import { Skeleton } from "../components/Skeleton";
+import {
+  Button,
+  CopyCodeButton,
+  EmptyState,
+  InlineAction,
+  MetricCard,
+  Skeleton,
+  StatusPill,
+} from "@/design-system";
 
 interface Stats {
   agents: number;
@@ -51,18 +58,7 @@ export function Dashboard() {
   };
 
   const stat = (label: string, value: number | undefined, to: string) => (
-    <button
-      key={label}
-      onClick={() => nav(to)}
-      className="group relative text-left px-4 py-3.5 border border-border rounded-md bg-bg hover:border-border-strong hover:bg-bg-surface/40 transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)]"
-    >
-      <div className="font-display text-[28px] leading-none font-semibold text-fg group-hover:text-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] tabular-nums">
-        {value ?? "–"}
-      </div>
-      <div className="mt-2 text-[11px] uppercase tracking-[0.08em] text-fg-muted font-medium">
-        {label}
-      </div>
-    </button>
+    <MetricCard key={label} onClick={() => nav(to)} label={label} value={value} />
   );
 
   const stats_ = [
@@ -105,28 +101,20 @@ export function Dashboard() {
                 The <code className="font-mono text-[13px] text-fg">oma</code> CLI lets your
                 agent (or you) drive the platform from the terminal.
               </p>
-              <button
+              <CopyCodeButton
+                value={cmd}
+                copied={copied === "cmd"}
+                marker=">"
                 onClick={() => copy(cmd, "cmd")}
-                className="group w-full sm:w-auto sm:inline-flex items-center gap-3 pl-3 pr-2 py-2 rounded-md border border-border bg-bg-surface/50 hover:border-border-strong transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] text-left"
-              >
-                <span className="text-fg-subtle select-none font-mono text-xs">›</span>
-                <span className="font-mono text-[13px] text-fg flex-1 truncate">{cmd}</span>
-                <span className="shrink-0 text-fg-subtle group-hover:text-fg transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] p-1">
-                  {copied === "cmd" ? (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6 9 17l-5-5" /></svg>
-                  ) : (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
-                  )}
-                </span>
-              </button>
+              />
               <p className="text-[12px] text-fg-subtle">
                 or globally:{" "}
-                <button
+                <InlineAction
                   onClick={() => copy(cmdGlobal, "cmd-global")}
-                  className="inline-flex items-center min-h-11 sm:min-h-0 font-mono text-fg-muted hover:text-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)]"
+                  className="font-mono text-fg-muted no-underline hover:no-underline hover:text-brand"
                 >
                   {cmdGlobal}
-                </button>
+                </InlineAction>
               </p>
             </div>
           </div>
@@ -141,13 +129,12 @@ export function Dashboard() {
               <p className="text-sm text-fg-muted">
                 Your agent needs this to authenticate. Keep it somewhere it can read.
               </p>
-              <button
+              <Button
                 onClick={() => nav("/api-keys")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand text-brand-fg rounded-md text-[13px] font-medium hover:bg-brand-hover transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)]"
               >
                 Generate API key
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </button>
+                <ArrowRightIcon className="size-3.5" />
+              </Button>
             </div>
           </div>
 
@@ -163,22 +150,16 @@ export function Dashboard() {
                 or <code className="font-mono text-[13px] text-fg">openma-api</code> skill, then
                 ask for what you want:
               </p>
-              <button
+              <CopyCodeButton
+                value={examplePrompt}
+                copied={copied === "prompt"}
+                marker="PROMPT"
+                multiline
                 onClick={() => copy(examplePrompt, "prompt")}
-                className="group w-full text-left rounded-md border border-border bg-bg-surface/50 hover:border-border-strong transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] p-3 flex items-start gap-3"
+                className="w-full sm:flex p-3 items-start"
               >
-                <span className="shrink-0 mt-0.5 font-mono text-[10px] tracking-wider text-fg-subtle">
-                  PROMPT
-                </span>
-                <span className="flex-1 text-[13px] text-fg leading-snug">{examplePrompt}</span>
-                <span className="shrink-0 text-fg-subtle group-hover:text-fg transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] mt-0.5">
-                  {copied === "prompt" ? (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6 9 17l-5-5" /></svg>
-                  ) : (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
-                  )}
-                </span>
-              </button>
+                {examplePrompt}
+              </CopyCodeButton>
             </div>
           </div>
         </section>
@@ -194,12 +175,12 @@ export function Dashboard() {
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <h2 className="font-display text-lg font-semibold text-fg">Recent sessions</h2>
-            <button
+            <InlineAction
               onClick={() => nav("/sessions")}
-              className="inline-flex items-center min-h-11 sm:min-h-0 text-[13px] text-fg-muted hover:text-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)]"
+              className="text-[13px] text-fg-muted hover:text-brand no-underline hover:no-underline"
             >
               View all →
-            </button>
+            </InlineAction>
           </div>
 
           {sessionsQuery.isLoading ? (
@@ -219,12 +200,11 @@ export function Dashboard() {
               body={
                 <>
                   Tell your agent to start one, or visit the{" "}
-                  <button
+                  <InlineAction
                     onClick={() => nav("/sessions")}
-                    className="inline-flex items-center min-h-11 sm:min-h-0 text-brand hover:underline"
                   >
                     Sessions page
-                  </button>
+                  </InlineAction>
                   .
                 </>
               }

@@ -5,6 +5,7 @@ import { useApiQuery } from "../lib/useApiQuery";
 import { shortenId } from "../lib/format";
 import type { Trajectory } from "../lib/trajectory";
 import { rewardHeadline } from "../lib/trajectory";
+import { StatusBadge, type DesignStatusTone } from "@/design-system";
 
 interface EvalTrial {
   trial_index: number;
@@ -53,12 +54,12 @@ interface EvalRunDetail {
   tasks: EvalTask[];
 }
 
-function statusCls(s: string): string {
+function evalStatusTone(s: string): DesignStatusTone {
   switch (s) {
-    case "completed": return "bg-success-subtle text-success";
-    case "failed":    return "bg-danger-subtle text-danger";
-    case "running":   return "bg-info-subtle text-info";
-    default:          return "bg-bg-surface text-fg-muted";
+    case "completed": return "success";
+    case "failed":    return "danger";
+    case "running":   return "info";
+    default:          return "neutral";
   }
 }
 
@@ -182,9 +183,9 @@ export function EvalRunDetail() {
           timestamp + pass/tasks/duration/agent/env all collapse into the
           single strip below the pill. */}
       <div className="space-y-2">
-        <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${statusCls(run.status)}`}>
+        <StatusBadge tone={evalStatusTone(run.status)}>
           {run.status}
-        </span>
+        </StatusBadge>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
           <span>
             Submitted{" "}
@@ -279,9 +280,9 @@ export function EvalRunDetail() {
                   <td className="text-fg-subtle px-3 py-2 text-center rounded-l-lg">{isOpen ? "▾" : "▸"}</td>
                   <td className="px-3 py-2 font-mono text-xs text-fg">{t.id}</td>
                   <td className="px-3 py-2">
-                    <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${statusCls(t.status)}`}>
+                    <StatusBadge tone={evalStatusTone(t.status)}>
                       {t.status}
-                    </span>
+                    </StatusBadge>
                   </td>
                   <td className="px-3 py-2 text-fg font-medium">
                     {(t.trial_pass_count ?? 0)}/{t.trial_total ?? t.trials.length}
@@ -316,9 +317,9 @@ export function EvalRunDetail() {
                             <tr key={tr.trial_index}>
                               <td className="py-1 pr-3 text-fg-subtle">{tr.trial_index}</td>
                               <td className="py-1 pr-3">
-                                <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${statusCls(tr.status)}`}>
+                                <StatusBadge tone={evalStatusTone(tr.status)}>
                                   {tr.status}
-                                </span>
+                                </StatusBadge>
                               </td>
                               <td className="py-1 pr-3">
                                 <TrialReward

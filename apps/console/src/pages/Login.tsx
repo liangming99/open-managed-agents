@@ -7,6 +7,7 @@ import { Turnstile } from "../components/Turnstile";
 import { Logo } from "../components/Logo";
 import { setActiveTenantId } from "../lib/api";
 import { useApiQuery } from "../lib/useApiQuery";
+import { formControlClasses } from "@/design-system";
 
 // Clear browser-cached tenant pin on every successful auth transition.
 // The pin is per-user — different login → different membership set →
@@ -330,8 +331,7 @@ export function Login() {
     );
   }
 
-  const inputCls =
-    "w-full border border-border rounded-md px-3 py-2.5 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
+  const inputCls = formControlClasses;
 
   const isOtpMode = mode === "verify-signup" || mode === "verify-login" || mode === "reset-otp";
 

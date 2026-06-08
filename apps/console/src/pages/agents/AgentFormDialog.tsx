@@ -4,6 +4,7 @@ import yaml from "js-yaml";
 
 import { useApi } from "../../lib/api";
 import { Button } from "@/components/ui/button";
+import { formControlClasses } from "@/design-system";
 import { Select, SelectGroup, SelectGroupLabel, SelectOption } from "../../components/Select";
 import { Combobox } from "../../components/Combobox";
 import { McpServerPickerModal } from "../../components/McpServerPickerModal";
@@ -514,8 +515,7 @@ export function AgentFormDialog({
       )
     : AGENT_TEMPLATES;
 
-  const inputCls =
-    "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
+  const inputCls = formControlClasses;
   const tabCls = (t: string) =>
     `inline-flex items-center justify-center px-3 py-1.5 min-h-11 sm:min-h-0 text-sm rounded-md transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] ${
       tab === t ? "bg-brand text-brand-fg" : "text-fg-muted hover:bg-bg-surface"

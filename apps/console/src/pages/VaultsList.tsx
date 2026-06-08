@@ -3,13 +3,20 @@ import { useNavigate } from "react-router";
 import { ArchiveIcon, TrashIcon } from "lucide-react";
 import { useApi } from "../lib/api";
 import { useInfiniteApiQuery } from "../lib/useApiQuery";
-import { Modal } from "../components/Modal";
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
+import {
+  Button,
+  CreatedFilterChip,
+  DataTable,
+  FacetedFilter,
+  Field,
+  FilterChip,
+  Modal,
+  PopoverContent,
+  RecordStatusBadge,
+  RowActionsMenu,
+  TextInput,
+  type ColumnDef,
+} from "@/design-system";
 
 interface Vault { id: string; name: string; created_at: string; archived_at?: string; }
 
@@ -60,8 +67,6 @@ export function VaultsList() {
     setShowCreateVault(false); setVaultName(""); load();
   };
 
-  const inputCls = "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
-
   // TanStack column defs. Order, filtering, and search all flow through
   // server params now — no per-column sort/filter UI. Required columns
   // (id, name) opt out of the Columns hide menu so the user can't end up
@@ -91,15 +96,7 @@ export function VaultsList() {
         accessorFn: (v) => (v.archived_at ? "archived" : "active"),
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center text-xs px-2 py-0.5 rounded-full ${
-              row.original.archived_at
-                ? "bg-bg-surface text-fg-subtle"
-                : "bg-success-subtle text-success"
-            }`}
-          >
-            {row.original.archived_at ? "archived" : "active"}
-          </span>
+          <RecordStatusBadge archived={!!row.original.archived_at} />
         ),
       },
       {
@@ -224,16 +221,14 @@ export function VaultsList() {
         }
       >
         <div className="space-y-4">
-          <div>
-            <label htmlFor="vault-name" className="text-sm text-fg-muted block mb-1">Name</label>
-            <input
+          <Field label="Name">
+            <TextInput
               id="vault-name"
               value={vaultName}
               onChange={(e) => setVaultName(e.target.value.slice(0, 30))}
-              className={inputCls}
               placeholder="My Vault"
             />
-          </div>
+          </Field>
         </div>
       </Modal>
     </DataTable>

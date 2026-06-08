@@ -2,10 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { XCircleIcon } from "lucide-react";
 import { useApi } from "../lib/api";
 import { useAsyncAction } from "../hooks/useAsyncAction";
-import { Modal } from "../components/Modal";
-import { Button } from "@/components/ui/button";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { RowActionsMenu } from "../components/RowActionsMenu";
+import {
+  Button,
+  DataTable,
+  Field,
+  FormError,
+  InlineAction,
+  Modal,
+  RowActionsMenu,
+  TextInput,
+  type ColumnDef,
+} from "@/design-system";
 
 interface ApiKey {
   id: string;
@@ -67,9 +74,6 @@ export function ApiKeysList() {
     setName("");
     setError("");
   };
-
-  const inputCls =
-    "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
 
   // TanStack column defs. API keys come back as a small flat list (no
   // pagination, no server filters) so there's no per-column sort or
@@ -174,32 +178,31 @@ export function ApiKeysList() {
                 {createdKey}
               </code>
             </div>
-            <button
+            <InlineAction
               onClick={() => navigator.clipboard.writeText(createdKey)}
-              className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-brand hover:underline"
             >
               Copy to clipboard
-            </button>
+            </InlineAction>
           </div>
         ) : (
           <div className="space-y-3">
             {error && (
-              <div className="text-sm text-danger bg-danger-subtle border border-danger/30 rounded-lg px-3 py-2">
-                {error}
-              </div>
+              <FormError>{error}</FormError>
             )}
-            <div>
-              <label htmlFor="api-key-name" className="text-sm text-fg-muted block mb-1">
-                Name (optional)
-              </label>
-              <input
+            <Field
+              label={
+                <>
+                  Name <span className="text-fg-subtle">(optional)</span>
+                </>
+              }
+            >
+              <TextInput
                 id="api-key-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className={inputCls}
                 placeholder="e.g. CLI key, CI/CD"
               />
-            </div>
+            </Field>
           </div>
         )}
       </Modal>

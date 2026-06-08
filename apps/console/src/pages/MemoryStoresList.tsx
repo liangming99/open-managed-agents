@@ -4,13 +4,21 @@ import { ArchiveIcon, TrashIcon } from "lucide-react";
 
 import { useApi } from "../lib/api";
 import { useApiQuery } from "../lib/useApiQuery";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
-import { Modal } from "../components/Modal";
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
+import {
+  Button,
+  CreatedFilterChip,
+  DataTable,
+  FacetedFilter,
+  Field,
+  FilterChip,
+  FormError,
+  Modal,
+  PopoverContent,
+  RecordStatusBadge,
+  RowActionsMenu,
+  TextInput,
+  type ColumnDef,
+} from "@/design-system";
 
 interface MemoryStore {
   id: string;
@@ -116,15 +124,7 @@ export function MemoryStoresList() {
         accessorFn: (s) => (s.archived_at ? "archived" : "active"),
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center text-xs px-2 py-0.5 rounded-full ${
-              row.original.archived_at
-                ? "bg-bg-surface text-fg-subtle"
-                : "bg-success-subtle text-success"
-            }`}
-          >
-            {row.original.archived_at ? "archived" : "active"}
-          </span>
+          <RecordStatusBadge archived={!!row.original.archived_at} />
         ),
       },
       {
@@ -216,9 +216,6 @@ export function MemoryStoresList() {
     </>
   );
 
-  const inputCls =
-    "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
-
   return (
     <DataTable<MemoryStore>
       createLabel="+ New store"
@@ -275,40 +272,30 @@ export function MemoryStoresList() {
       >
         <div className="space-y-3">
           {formError && (
-            <div className="text-sm text-danger bg-danger-subtle border border-danger/30 rounded-lg px-3 py-2">
-              {formError}
-            </div>
+            <FormError>{formError}</FormError>
           )}
-          <div>
-            <label
-              htmlFor="memory-store-name"
-              className="text-sm text-fg-muted block mb-1"
-            >
-              Name
-            </label>
-            <input
+          <Field label="Name">
+            <TextInput
               id="memory-store-name"
               placeholder="e.g. User Preferences"
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
-              className={inputCls}
             />
-          </div>
-          <div>
-            <label
-              htmlFor="memory-store-description"
-              className="text-sm text-fg-muted block mb-1"
-            >
-              Description <span className="text-fg-subtle">(optional)</span>
-            </label>
-            <input
+          </Field>
+          <Field
+            label={
+              <>
+                Description <span className="text-fg-subtle">(optional)</span>
+              </>
+            }
+          >
+            <TextInput
               id="memory-store-description"
               placeholder="What's stored here?"
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
-              className={inputCls}
             />
-          </div>
+          </Field>
         </div>
       </Modal>
     </DataTable>

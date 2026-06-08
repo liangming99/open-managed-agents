@@ -6,14 +6,20 @@ import { z } from "zod";
 import { ArchiveIcon, TrashIcon } from "lucide-react";
 import { useApi, ApiError } from "../lib/api";
 import { useInfiniteApiQuery } from "../lib/useApiQuery";
-import { Modal } from "../components/Modal";
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
-import { Combobox } from "../components/Combobox";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
+import {
+  Button,
+  Combobox,
+  CreatedFilterChip,
+  DataTable,
+  FacetedFilter,
+  FilterChip,
+  Modal,
+  PopoverContent,
+  RowActionsMenu,
+  SessionStatusBadge,
+  formControlClasses,
+  type ColumnDef,
+} from "@/design-system";
 
 import type { SessionRecord as Session } from "../types/session";
 
@@ -244,7 +250,7 @@ export function SessionsList() {
     return next;
   });
 
-  const inputCls = "w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm bg-bg text-fg outline-none focus:border-brand transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle";
+  const inputCls = formControlClasses;
 
   // Server-driven filter state. Each piece flows into sessionsParams below
   // → useInfiniteApiQuery resets to page 1 on params change → the list
@@ -587,14 +593,6 @@ export function SessionsList() {
     setRevealedSecrets(new Set());
   };
 
-  const statusCls = (status?: string) => {
-    switch (status) {
-      case "idle": return "bg-success-subtle text-success";
-      case "running": return "bg-info-subtle text-info";
-      default: return "bg-bg-surface text-fg-muted";
-    }
-  };
-
   const displayed = sessions;
 
   // Active-filter chip displays — kept undefined when matching the
@@ -738,11 +736,7 @@ export function SessionsList() {
         accessorFn: (s) => s.status ?? "idle",
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${statusCls(row.original.status)}`}
-          >
-            {row.original.status || "idle"}
-          </span>
+          <SessionStatusBadge status={row.original.status} />
         ),
       },
       {

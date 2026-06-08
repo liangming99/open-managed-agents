@@ -3,14 +3,23 @@ import { useNavigate } from "react-router";
 import { ArchiveIcon, TrashIcon } from "lucide-react";
 import { useApi } from "../lib/api";
 import { useInfiniteApiQuery } from "../lib/useApiQuery";
-import { Modal } from "../components/Modal";
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
-import { Select, SelectOption } from "../components/Select";
-import { DataTable, type ColumnDef } from "../components/DataTable";
-import { FacetedFilter } from "../components/FacetedFilter";
-import { FilterChip, CreatedFilterChip } from "../components/FilterChip";
-import { RowActionsMenu } from "../components/RowActionsMenu";
+import {
+  Button,
+  CreatedFilterChip,
+  DataTable,
+  FacetedFilter,
+  Field,
+  FilterChip,
+  Modal,
+  PopoverContent,
+  RecordStatusBadge,
+  RowActionsMenu,
+  Select,
+  SelectOption,
+  Textarea,
+  TextInput,
+  type ColumnDef,
+} from "@/design-system";
 
 interface Env {
   id: string;
@@ -111,15 +120,7 @@ export function EnvironmentsList() {
         accessorFn: (e) => (e.archived_at ? "archived" : "active"),
         header: "Status",
         cell: ({ row }) => (
-          <span
-            className={`inline-flex items-center text-xs px-2 py-0.5 rounded-full ${
-              row.original.archived_at
-                ? "bg-bg-surface text-fg-subtle"
-                : "bg-success-subtle text-success"
-            }`}
-          >
-            {row.original.archived_at ? "archived" : "active"}
-          </span>
+          <RecordStatusBadge archived={!!row.original.archived_at} />
         ),
       },
       {
@@ -251,35 +252,35 @@ export function EnvironmentsList() {
         }
       >
         <div className="space-y-4">
-          <div>
-            <label htmlFor="env-create-name" className="text-sm text-fg-muted block mb-1">Name</label>
-            <input
+          <Field label="Name" hint={`${form.name.length}/50 characters`}>
+            <TextInput
               id="env-create-name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value.slice(0, 50) })}
-              className="w-full border border-border rounded-md px-3 py-2 min-h-11 sm:min-h-0 text-sm outline-none focus:border-brand bg-bg text-fg transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle"
               placeholder="production"
             />
-            <p className="text-xs text-fg-subtle mt-1">{form.name.length}/50 characters</p>
-          </div>
-          <div>
-            <span className="text-sm text-fg-muted block mb-1">Hosting Type</span>
+          </Field>
+          <Field label="Hosting Type" hint="This cannot be changed after creation.">
             <Select value="cloud" onValueChange={() => {}} disabled>
               <SelectOption value="cloud">Cloud</SelectOption>
             </Select>
-            <p className="text-xs text-fg-subtle mt-1">This cannot be changed after creation.</p>
-          </div>
-          <div>
-            <label htmlFor="env-create-description" className="text-sm text-fg-muted block mb-1">Description <span className="text-fg-subtle">(optional)</span></label>
-            <textarea
+          </Field>
+          <Field
+            label={
+              <>
+                Description <span className="text-fg-subtle">(optional)</span>
+              </>
+            }
+          >
+            <Textarea
               id="env-create-description"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               rows={3}
-              className="w-full border border-border rounded-md px-3 py-2 text-sm outline-none focus:border-brand bg-bg text-fg resize-none transition-colors duration-[var(--dur-quick)] ease-[var(--ease-soft)] placeholder:text-fg-subtle"
+              className="resize-none"
               placeholder="Production environment for customer-facing agents..."
             />
-          </div>
+          </Field>
         </div>
       </Modal>
     </DataTable>
